@@ -43,6 +43,7 @@ export const getSchedule = async (req, res) => {
           scheduledStart: booking.startTime || '',
           customerName: booking.customerName || '',
           contractNo: booking.contractId || '',
+          customerPO: booking.customerPO || booking.poNumber || dd.customerPO || '',
           signature: dd.signature,
           notes: dd.notes || '',
           products: (dd.products || []).map(p => ({
@@ -101,10 +102,14 @@ const mapServicesToBooking = (services) =>
 export const submitDocket = async (req, res) => {
   try {
     const docketNo = req.params.id;
-    const { actualQuantities, products, services, signature, notes } = req.body;
+    const { actualQuantities, products, services, signature, notes, customerPO } = req.body;
     
     const booking = await Booking.findOne({ 'deliveryDockets.docketNumber': docketNo });
     if (!booking) return res.status(404).json({ message: 'Docket not found' });
+
+    if (customerPO !== undefined) {
+      booking.customerPO = customerPO;
+    }
     
     let updated = false;
     booking.deliveryDockets.forEach(dd => {

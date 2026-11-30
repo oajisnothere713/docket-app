@@ -155,6 +155,7 @@ export default function DocketSummary({ docket, onSubmit }) {
   const [submitError, setSubmitError] = useState(null);
   const [receiverName, setReceiverName] = useState(docket.signature?.signedBy && docket.signature.signedBy !== 'Customer' ? docket.signature.signedBy : '');
   const [notes, setNotes] = useState(docket.notes || '');
+  const [customerPO, setCustomerPO] = useState(docket.customerPO || docket.poNumber || '');
 
   // Signature Pad state
   const canvasRef = useRef(null);
@@ -282,6 +283,7 @@ export default function DocketSummary({ docket, onSubmit }) {
           products: cleanProducts,
           services: cleanServices,
           notes,
+          customerPO,
           signature: {
             isSigned: hasSignature || receiverName.trim().length > 0,
             signedBy: receiverName.trim() || '',
@@ -314,7 +316,7 @@ export default function DocketSummary({ docket, onSubmit }) {
         <div className="sec-h"><i className="ti ti-clipboard-list"></i>Delivery Details</div>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'11px',marginBottom:'24px'}}>
           <div className="fld fld-ro"><div className="fld-lbl"><i className="ti ti-lock" style={{fontSize:'10px'}}></i>Docket No.</div><div className="fld-val">{docket.docketNo}</div></div>
-          <div className="fld"><div className="fld-lbl">Purchase Order No.</div><input defaultValue="PO-2026-991" /></div>
+          <div className="fld"><div className="fld-lbl">Purchase Order No.</div><input placeholder="Not provided" value={customerPO} onChange={(e) => setCustomerPO(e.target.value)} disabled={isReadOnly} /></div>
           <div className="fld"><div className="fld-lbl">Date</div><input defaultValue={formattedDate} /></div>
           <div className="fld fld-ro"><div className="fld-lbl"><i className="ti ti-lock" style={{fontSize:'10px'}}></i>Blast No.</div><div className="fld-val">{docket.blastNo}</div></div>
           <div className="fld fld-ro"><div className="fld-lbl"><i className="ti ti-lock" style={{fontSize:'10px'}}></i>Plant</div><div className="fld-val">{docket.plant}</div></div>
